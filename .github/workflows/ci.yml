@@ -105,7 +105,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Hadolint Dockerfile scan
-        uses: hadolint/hadolint-action@v3
+        uses: hadolint/hadolint-action@v3.5.0
         with:
           dockerfile: Dockerfile.chainguard
 
@@ -129,3 +129,4 @@ jobs:
             --exit-code 1 \
             --skip-files "**/pip/_vendor/bom.cdx.json" \
             house-price-api:ci
+
