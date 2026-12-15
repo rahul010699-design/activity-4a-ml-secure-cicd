@@ -1,0 +1,22 @@
+﻿# Python virtual environments
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Test and coverage artifacts
+.coverage
+coverage.xml
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Temporary Docker and security scan artifacts
+*.tar
+trivy-*.json

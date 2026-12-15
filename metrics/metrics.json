@@ -1,0 +1,9 @@
+{
+    "model_version": "1.0.0",
+    "model_name": "house_price_prediction",
+    "r2_score": 0.9959,
+    "mae": 85346.67,
+    "r2_threshold": 0.7,
+    "training_samples": 12,
+    "testing_samples": 3
+}

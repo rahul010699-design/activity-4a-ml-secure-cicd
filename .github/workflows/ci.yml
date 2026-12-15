@@ -1,0 +1,131 @@
+﻿name: Secure ML CI Pipeline
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-security:
+    name: Code Quality and Security
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Ruff lint
+        run: python -m ruff check app ml tests scripts
+
+      - name: Run tests with coverage
+        run: |
+          python -m pytest tests/ \
+            --cov=app \
+            --cov=ml \
+            --cov-report=term-missing \
+            --cov-report=xml
+
+      - name: Bandit security scan
+        run: python -m bandit -r app ml scripts -ll
+
+      - name: Dependency vulnerability audit
+        run: python -m pip_audit -r requirements-dev.txt
+
+      - name: Verify model quality
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          metrics = json.loads(
+              Path("metrics/metrics.json").read_text(encoding="utf-8")
+          )
+
+          score = metrics["r2_score"]
+          threshold = metrics["r2_threshold"]
+
+          print(f"Model R2 score: {score}")
+          print(f"Required threshold: {threshold}")
+
+          if score < threshold:
+              raise SystemExit("FAILED: Model quality gate rejected the model.")
+
+          print("PASSED: Model quality gate.")
+          PY
+
+      - name: Verify model SHA256 integrity
+        run: python scripts/verify_model_hash.py
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.xml
+          if-no-files-found: ignore
+
+  secrets-scan:
+    name: Secret Detection
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  docker-security:
+    name: Docker Build and Security
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Hadolint Dockerfile scan
+        uses: hadolint/hadolint-action@v3
+        with:
+          dockerfile: Dockerfile.chainguard
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Chainguard production image
+        run: |
+          docker build \
+            --file Dockerfile.chainguard \
+            --tag house-price-api:ci \
+            .
+
+      - name: Trivy HIGH and CRITICAL vulnerability gate
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.76.1 image \
+            --scanners vuln \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --skip-files "**/pip/_vendor/bom.cdx.json" \
+            house-price-api:ci

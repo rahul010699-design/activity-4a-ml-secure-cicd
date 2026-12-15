@@ -1,0 +1,16 @@
+﻿FROM cgr.dev/chainguard/python:latest-dev
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN /usr/bin/python -m pip install --no-cache-dir -r requirements.txt
+
+COPY app/ ./app/
+COPY ml/model/ ./ml/model/
+COPY metrics/ ./metrics/
+
+EXPOSE 8080
+
+ENTRYPOINT ["/usr/bin/python"]
+CMD ["-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
