@@ -1,80 +1,76 @@
-﻿
-
-\# Activity 4A - Secure ML Application with CI/CD
 
 
+# Activity 4A - Secure ML Application with CI/CD
 
-\## 1. Project Overview
-
-
+## 1. Project Overview
 
 A house price prediction API built using Machine Learning and FastAPI, with containerization, automated testing, model integrity checks, and security-focused CI workflows.
 
 
 
-\## 2. Technology Stack
+## 2. Technology Stack
 
 
 
-\- Python 3.14
+- Python 3.14
 
-\- FastAPI and Pydantic
+- FastAPI and Pydantic
 
-\- Scikit-learn and Linear Regression
+- Scikit-learn and Linear Regression
 
-\- Pytest and pytest-cov
+- Pytest and pytest-cov
 
-\- Ruff, Bandit and pip-audit
+- Ruff, Bandit and pip-audit
 
-\- Docker and Chainguard Python images
+- Docker and Chainguard Python images
 
-\- Hadolint and Trivy
+- Hadolint and Trivy
 
-\- OWASP ZAP Baseline Scan
+- OWASP ZAP Baseline Scan
 
-\- GitHub Actions
+- GitHub Actions
 
-\- Terraform and Google Cloud configuration
-
-
-
-\## 3. Application Features
+- Terraform and Google Cloud configuration
 
 
 
-\- House price prediction.
-
-\- GET `/health` endpoint.
-
-\- POST `/predict` endpoint.
-
-\- Pydantic request validation.
-
-\- Model version tracking.
-
-\- SHA256 model integrity verification.
-
-\- Security response header: `X-Content-Type-Options: nosniff`.
+## 3. Application Features
 
 
 
-\## 4. Model Metrics
+- House price prediction.
+
+- GET `/health` endpoint.
+
+- POST `/predict` endpoint.
+
+- Pydantic request validation.
+
+- Model version tracking.
+
+- SHA256 model integrity verification.
+
+- Security response header: `X-Content-Type-Options: nosniff`.
 
 
 
-\- Model version: 1.0.0
+## 4. Model Metrics
 
-\- Model: Linear Regression
 
-\- R2 score: 0.9959
 
-\- MAE: 85346.67
+- Model version: 1.0.0
 
-\- Quality threshold: 0.70
+- Model: Linear Regression
 
-\- Training samples: 12
+- R2 score: 0.9959
 
-\- Testing samples: 3
+- MAE: 85346.67
+
+- Quality threshold: 0.70
+
+- Training samples: 12
+
+- Testing samples: 3
 
 
 
@@ -82,43 +78,33 @@ Note: This is a demonstration model trained using a small synthetic dataset. Its
 
 
 
-\## 5. Testing Results
+## 5. Testing Results
+
+- 10 tests passed.
+- 93% total test coverage (latest local Windows run).
+- Ruff checks passed.
+- Bandit security scan passed with no issues.
+- pip-audit reported no known vulnerabilities.
+- Model quality gate passed.
+- Model SHA256 integrity verification passed.
+
+## 6. Docker Security
 
 
 
-\- 10 tests passed.
+- Multi-stage Chainguard Docker build.
 
-\- 95% total test coverage.
+- Base images pinned by immutable SHA256 digests.
 
-\- Ruff checks passed.
+- Non-root runtime user.
 
-\- Bandit security scan passed.
+- Hadolint Dockerfile validation.
 
-\- pip-audit reported no known vulnerabilities.
-
-\- Model quality gate passed.
-
-\- Model SHA256 integrity verification passed.
+- Trivy HIGH and CRITICAL vulnerability gate configured in CI.
 
 
 
-\## 6. Docker Security
-
-
-
-\- Multi-stage Chainguard Docker build.
-
-\- Base images pinned by immutable SHA256 digests.
-
-\- Non-root runtime user.
-
-\- Hadolint Dockerfile validation.
-
-\- Trivy HIGH and CRITICAL vulnerability gate configured in CI.
-
-
-
-\## 7. OWASP ZAP Baseline Scan
+## 7. OWASP ZAP Baseline Scan
 
 
 
@@ -134,13 +120,13 @@ Final results:
 
 
 
-\- PASS: 62
+- PASS: 62
 
-\- WARN: 0
+- WARN: 0
 
-\- FAIL: 0
+- FAIL: 0
 
-\- INFO: 0
+- INFO: 0
 
 
 
@@ -160,7 +146,7 @@ Reports are stored in `docs/evidence/`.
 
 
 
-\## 8. Local Rollback Demonstration
+## 8. Local Rollback Demonstration
 
 
 
@@ -180,43 +166,25 @@ This is a local simulation, not an actual Cloud Run rollback.
 
 
 
-\## 9. Load Test
+## 9. Load Test
 
+Latest local test results:
 
-
-Local test results:
-
-
-
-\- Total requests: 200
-
-\- Successful requests: 200
-
-\- Failed requests: 0
-
-\- Duration: 2.082 seconds
-
-\- Throughput: 96.05 requests/second
-
-\- Average latency: 100.88 ms
-
-\- P50 latency: 87.71 ms
-
-\- P95 latency: 140.82 ms
-
-\- P99 latency: 404.83 ms
-
-
+- Total requests: 200
+- Successful requests: 200
+- Failed requests: 0
+- Duration: 2.07 seconds
+- Throughput: 96.6 requests/second
+- Average latency: 102.43 ms
+- P50 latency: 52.9 ms
+- P95 latency: 95.74 ms
+- P99 latency: 1033.39 ms
 
 Results are stored in `metrics/load-test-results.json`.
 
-
-
 These measurements represent a local demonstration test, not production capacity or Cloud Run performance.
 
-
-
-\## 10. Run Locally
+## 10. Run Locally
 
 
 
@@ -252,7 +220,7 @@ API documentation:
 
 
 
-\## 11. Run Tests
+## 11. Run Tests
 
 
 
@@ -264,7 +232,7 @@ python -m pytest tests/ --cov=app --cov=ml --cov-report=term-missing
 
 
 
-\## 12. Docker
+## 12. Docker
 
 
 
@@ -308,7 +276,7 @@ Prediction endpoint:
 
 
 
-\## 13. CI/CD Pipeline
+## 13. CI/CD Pipeline
 
 
 
@@ -320,31 +288,31 @@ Configured checks include:
 
 
 
-\- Ruff
+- Ruff
 
-\- Pytest and coverage
+- Pytest and coverage
 
-\- Bandit
+- Bandit
 
-\- pip-audit
+- pip-audit
 
-\- Gitleaks
+- Gitleaks
 
-\- Hadolint
+- Hadolint
 
-\- Model quality gate
+- Model quality gate
 
-\- SHA256 model verification
+- SHA256 model verification
 
-\- Trivy HIGH and CRITICAL vulnerability gate
-
-
-
-GitHub Actions execution status must be verified against the latest pushed commit.
+- Trivy HIGH and CRITICAL vulnerability gate
 
 
 
-\## 14. Terraform and Google Cloud
+Latest verified execution: GitHub Actions Run #7 passed all three jobs for commit 75b98b0.
+
+
+
+## 14. Terraform and Google Cloud
 
 
 
@@ -356,15 +324,15 @@ Configured infrastructure includes:
 
 
 
-\- Artifact Registry repository
+- Artifact Registry repository
 
-\- Versioned Cloud Storage bucket
+- Versioned Cloud Storage bucket
 
-\- Dedicated Cloud Run service account
+- Dedicated Cloud Run service account
 
-\- Least-privilege model bucket access
+- Least-privilege model bucket access
 
-\- Cloud Run service configuration
+- Cloud Run service configuration
 
 
 
@@ -372,7 +340,7 @@ Terraform formatting and validation completed successfully.
 
 
 
-\### Cloud Deployment Status
+### Cloud Deployment Status
 
 
 
@@ -384,15 +352,15 @@ Not deployed or verified:
 
 
 
-\- Artifact Registry resources
+- Artifact Registry resources
 
-\- Cloud Storage bucket
+- Cloud Storage bucket
 
-\- Cloud Run service
+- Cloud Run service
 
-\- Cloud Monitoring dashboard and alerts
+- Cloud Monitoring dashboard and alerts
 
-\- Cloud-based deployment and rollback
+- Cloud-based deployment and rollback
 
 
 
@@ -400,7 +368,7 @@ Terraform configuration is prepared but has not been applied.
 
 
 
-\## 15. Evidence
+## 15. Evidence
 
 
 
@@ -408,42 +376,30 @@ Evidence is maintained in:
 
 
 
-\- `docs/evidence/`
+- `docs/evidence/`
 
-\- `metrics/`
+- `metrics/`
 
-\- `scripts/`
-
-
-
-\## 16. Project Status
+- `scripts/`
 
 
+
+## 16. Project Status
 
 Completed locally:
 
-\- ML model and FastAPI application
-
-\- Automated tests and 95% coverage
-
-\- Secure Docker build
-
-\- Model quality and integrity gates
-
-\- Passive ZAP baseline scan
-
-\- Local rollback simulation
-
-\- Local load test
-
-\- Terraform configuration and validation
-
-
+- ML model and FastAPI application
+- Automated tests (10 passed, 93% latest local coverage)
+- Secure Docker build
+- Model quality and integrity gates
+- Passive ZAP baseline scan
+- Local rollback simulation
+- Local load test
+- Terraform configuration and validation
+- GitHub Actions CI pipeline (Run #7 passed all three jobs)
 
 Pending:
 
-\- Final GitHub Actions verification
-
-\- Actual Google Cloud deployment
-
-\- Cloud Monitoring dashboard and alert configuration
+- Actual Google Cloud deployment (billing account unavailable)
+- Cloud Monitoring dashboard and alert configuration
+- Cloud-based deployment and rollback verification
