@@ -43,7 +43,11 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
-
+@app.middleware("http")
+async def add_security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
 
 @app.get("/health")
 def health_check():

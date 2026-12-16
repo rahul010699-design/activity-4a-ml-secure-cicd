@@ -49,26 +49,7 @@ jobs:
         run: python -m pip_audit -r requirements-dev.txt
 
       - name: Verify model quality
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          metrics = json.loads(
-              Path("metrics/metrics.json").read_text(encoding="utf-8")
-          )
-
-          score = metrics["r2_score"]
-          threshold = metrics["r2_threshold"]
-
-          print(f"Model R2 score: {score}")
-          print(f"Required threshold: {threshold}")
-
-          if score < threshold:
-              raise SystemExit("FAILED: Model quality gate rejected the model.")
-
-          print("PASSED: Model quality gate.")
-          PY
+        run: python scripts/check_model_quality.py
 
       - name: Verify model SHA256 integrity
         run: python scripts/verify_model_hash.py

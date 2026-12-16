@@ -1,0 +1,5 @@
+{
+    "status":  "healthy",
+    "model_name":  "house_price_prediction",
+    "model_version":  "1.0.0"
+}

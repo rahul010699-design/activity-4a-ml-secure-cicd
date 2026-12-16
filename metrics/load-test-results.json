@@ -1,0 +1,12 @@
+{
+    "target": "http://localhost:8003/predict",
+    "total_requests": 200,
+    "successful_requests": 200,
+    "failed_requests": 0,
+    "duration_seconds": 2.082,
+    "requests_per_second": 96.05,
+    "average_latency_ms": 100.88,
+    "p50_latency_ms": 87.71,
+    "p95_latency_ms": 140.82,
+    "p99_latency_ms": 404.83
+}
