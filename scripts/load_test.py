@@ -1,15 +1,18 @@
-﻿
+﻿import http.client
 import json
 import statistics
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.error import URLError
-from urllib.request import Request, urlopen
 
-URL = "http://localhost:8003/predict"
+HOST = "localhost"
+PORT = 8003
+PATH = "/predict"
+URL = f"http://{HOST}:{PORT}{PATH}"
+
 TOTAL_REQUESTS = 200
 WORKERS = 10
+TIMEOUT = 10
 
 PAYLOAD = json.dumps({
     "area_sqft": 1200,
@@ -20,22 +23,37 @@ PAYLOAD = json.dumps({
 
 def send_request():
     start = time.perf_counter()
+    connection = http.client.HTTPConnection(
+        HOST,
+        PORT,
+        timeout=TIMEOUT,
+    )
 
     try:
-        request = Request(
-            URL,
-            data=PAYLOAD,
+        connection.request(
+            "POST",
+            PATH,
+            body=PAYLOAD,
             headers={"Content-Type": "application/json"},
-            method="POST",
         )
 
-        with urlopen(request, timeout=10) as response:
-            response.read()
+        response = connection.getresponse()
+        response.read()
 
-        return True, (time.perf_counter() - start) * 1000
+        success = 200 <= response.status < 300
 
-    except (URLError, TimeoutError, OSError):
+        return success, (time.perf_counter() - start) * 1000
+
+    except (OSError, TimeoutError, http.client.HTTPException):
         return False, (time.perf_counter() - start) * 1000
+
+    finally:
+        connection.close()
+
+
+def percentile(values, percent):
+    index = round((percent / 100) * (len(values) - 1))
+    return values[index]
 
 
 def main():
@@ -56,10 +74,6 @@ def main():
     failed = TOTAL_REQUESTS - successful
 
     sorted_latencies = sorted(latencies)
-
-    def percentile(values, percent):
-        index = round((percent / 100) * (len(values) - 1))
-        return values[index]
 
     report = {
         "target": URL,
