@@ -20,3 +20,14 @@ htmlcov/
 # Temporary Docker and security scan artifacts
 *.tar
 trivy-*.json
+
+# Terraform local configuration and state
+terraform/terraform.tfvars
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/crash.log
+terraform/override.tf
+terraform/override.tf.json
+terraform/*_override.tf
+terraform/*_override.tf.json
