@@ -308,7 +308,7 @@ Configured checks include:
 
 
 
-Latest verified execution: GitHub Actions Run #7 passed all three jobs for commit 75b98b0.
+Latest verified execution: GitHub Actions Run #9 passed all three jobs for commit `e7aa7dd`.
 
 
 
@@ -333,6 +333,7 @@ Configured infrastructure includes:
 - Least-privilege model bucket access
 
 - Cloud Run service configuration
+- Cloud Monitoring dashboard and alert policy configuration: terraform/monitoring.tf
 
 
 
@@ -358,7 +359,7 @@ Not deployed or verified:
 
 - Cloud Run service
 
-- Cloud Monitoring dashboard and alerts
+- Live Cloud Monitoring dashboard and alert policy (configuration prepared locally; not deployed)
 
 - Cloud-based deployment and rollback
 
@@ -396,10 +397,11 @@ Completed locally:
 - Local rollback simulation
 - Local load test
 - Terraform configuration and validation
-- GitHub Actions CI pipeline (Run #7 passed all three jobs)
+- GitHub Actions CI pipeline (Run #9 passed all three jobs)
+- GitHub Actions Run #9 screenshot (`docs/evidence/github-actions-run-9.png`)
 
 Pending:
 
 - Actual Google Cloud deployment (billing account unavailable)
-- Cloud Monitoring dashboard and alert configuration
+- Deploy Cloud Monitoring dashboard and alert policy after GCP billing is restored
 - Cloud-based deployment and rollback verification
