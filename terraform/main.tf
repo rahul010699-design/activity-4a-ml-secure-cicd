@@ -5,7 +5,8 @@ resource "google_project_service" "required_apis" {
     "cloudbuild.googleapis.com",
     "run.googleapis.com",
     "storage.googleapis.com",
-    "iam.googleapis.com"
+    "iam.googleapis.com",
+    "monitoring.googleapis.com"
   ])
 
   project            = var.project_id
