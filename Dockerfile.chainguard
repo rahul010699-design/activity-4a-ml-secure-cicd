@@ -1,7 +1,6 @@
-﻿
-# Stage 1: Install application dependencies
+﻿# Stage 1: Install application dependencies
 # hadolint ignore=DL3007
-FROM cgr.dev/chainguard/python:latest-dev@sha256:4ce2a816a359b0fd231a23361edaa15284143d2209bfc3e85ea4fca8a4dfc8d5 AS builder
+FROM cgr.dev/chainguard/python:latest-dev@sha256:dab4625ec927fb9119cc323061b94429f49f4e79389778853ffb1c3421d99f37 AS builder
 
 WORKDIR /build
 
@@ -17,7 +16,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Stage 2: Minimal production runtime
 # hadolint ignore=DL3007
-FROM cgr.dev/chainguard/python:latest@sha256:132d5a4bcae283946e429b5f727acd8e13188c56d8cc0dc86a9c4e4c7be50797
+FROM cgr.dev/chainguard/python:latest@sha256:6fe7f30df75ab6846445ec3037b94615471db60152c5c19604b89df5858918f8
 
 WORKDIR /app
 
