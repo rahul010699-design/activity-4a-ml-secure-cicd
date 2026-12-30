@@ -1,5 +1,7 @@
-﻿import asyncio
+﻿
+import asyncio
 import json
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -11,6 +13,9 @@ from app.schemas import HouseFeatures, PredictionResponse
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE_DIR / "ml" / "model" / "model.joblib"
 METRICS_PATH = BASE_DIR / "metrics" / "metrics.json"
+
+# Injected by GitHub Actions or Docker during production builds.
+COMMIT_SHA = os.getenv("GIT_COMMIT_SHA", "unknown")
 
 model = None
 metrics = {}
@@ -39,15 +44,17 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="House Price Prediction API",
-    description="ML prediction API with model version tracking",
+    description="ML prediction API with model and commit traceability",
     version="1.0.0",
     lifespan=lifespan,
 )
+
 @app.middleware("http")
 async def add_security_headers(request, call_next):
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
+
 
 @app.get("/health")
 def health_check():
@@ -55,6 +62,7 @@ def health_check():
         "status": "healthy",
         "model_name": metrics.get("model_name"),
         "model_version": metrics.get("model_version"),
+        "commit_sha": COMMIT_SHA,
     }
 
 

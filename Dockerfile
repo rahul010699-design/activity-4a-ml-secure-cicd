@@ -16,6 +16,10 @@ FROM python:3.12-slim AS runtime
 
 WORKDIR /app
 
+# Git commit traceability
+ARG GIT_COMMIT_SHA=unknown
+ENV GIT_COMMIT_SHA=${GIT_COMMIT_SHA}
+
 # Copy installed dependencies from builder
 COPY --from=builder /opt/venv /opt/venv
 

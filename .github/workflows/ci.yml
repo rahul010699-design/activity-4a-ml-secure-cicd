@@ -1,4 +1,5 @@
-﻿name: Secure ML CI Pipeline
+﻿
+name: Secure ML CI Pipeline
 
 on:
   push:
@@ -31,29 +32,37 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-dev.txt
 
+      # 1. Verify model integrity before any tests load the model.
+      - name: Verify model SHA256 integrity
+        run: python scripts/verify_model_hash.py
+
+      # 2. Reject models that do not meet the minimum R2 threshold.
+      - name: Verify model quality
+        run: python scripts/check_model_quality.py
+
+      # 3. Check Python code quality.
       - name: Ruff lint
         run: python -m ruff check app ml tests scripts
 
+      # 4. Run tests with mandatory 90% coverage.
       - name: Run tests with coverage
         run: |
           python -m pytest tests/ \
             --cov=app \
             --cov=ml \
+            --cov-fail-under=90 \
             --cov-report=term-missing \
             --cov-report=xml
 
+      # 5. Scan Python code for security issues.
       - name: Bandit security scan
         run: python -m bandit -r app ml scripts -ll
 
+      # 6. Reject dependencies with known vulnerabilities.
       - name: Dependency vulnerability audit
         run: python -m pip_audit -r requirements-dev.txt
 
-      - name: Verify model quality
-        run: python scripts/check_model_quality.py
-
-      - name: Verify model SHA256 integrity
-        run: python scripts/verify_model_hash.py
-
+      # 7. Preserve coverage report even when a previous step fails.
       - name: Upload coverage report
         if: always()
         uses: actions/upload-artifact@v4
@@ -62,6 +71,7 @@ jobs:
           path: coverage.xml
           if-no-files-found: ignore
 
+  # Independent secret detection job.
   secrets-scan:
     name: Secret Detection
     runs-on: ubuntu-latest
@@ -77,6 +87,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  # Docker build and container vulnerability checks.
   docker-security:
     name: Docker Build and Security
     runs-on: ubuntu-latest
@@ -94,9 +105,12 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Build Chainguard production image
+        env:
+          GIT_COMMIT_SHA: ${{ github.sha }}
         run: |
           docker build \
             --file Dockerfile.chainguard \
+            --build-arg GIT_COMMIT_SHA="${GIT_COMMIT_SHA}" \
             --tag house-price-api:ci \
             .
 
@@ -110,4 +124,3 @@ jobs:
             --exit-code 1 \
             --skip-files "**/pip/_vendor/bom.cdx.json" \
             house-price-api:ci
-

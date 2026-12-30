@@ -1,4 +1,4 @@
-
+﻿
 
 # Activity 4A - Secure ML Application with CI/CD
 
@@ -308,7 +308,7 @@ Configured checks include:
 
 
 
-Latest verified execution: GitHub Actions Run #9 passed all three jobs for commit `e7aa7dd`.
+GitHub Actions Run #9 passed all three jobs. Final verification: Run #10 also passed all three jobs for commit `7faa520`.
 
 
 
@@ -397,7 +397,7 @@ Completed locally:
 - Local rollback simulation
 - Local load test
 - Terraform configuration and validation
-- GitHub Actions CI pipeline (Run #9 passed all three jobs)
+- GitHub Actions CI pipeline (Runs #9 and #10 passed all three jobs)
 - GitHub Actions Run #9 screenshot (`docs/evidence/github-actions-run-9.png`)
 
 Pending:
@@ -405,3 +405,55 @@ Pending:
 - Actual Google Cloud deployment (billing account unavailable)
 - Deploy Cloud Monitoring dashboard and alert policy after GCP billing is restored
 - Cloud-based deployment and rollback verification
+
+
+
+
+
+---
+
+## 17. Model Training and Production Release Lifecycle
+
+The ML model follows a controlled release process before production deployment.
+
+### 1. Model Training
+- Train the house price prediction model using the training dataset.
+- Generate the trained model artifact (`ml/model/model.joblib`).
+- Save model evaluation metrics in `metrics/metrics.json`.
+
+### 2. Model Quality Validation
+- Execute `scripts/check_model_quality.py`.
+- Verify that the model R² score meets the minimum threshold of 0.7.
+- Reject models that do not meet the quality requirement.
+
+### 3. Model Integrity Verification
+- Generate the SHA256 checksum using `scripts/generate_model_hash.py`.
+- Store the checksum in `ml/model/model.sha256`.
+- Verify model integrity using `scripts/verify_model_hash.py`.
+
+### 4. Automated CI Validation
+GitHub Actions performs:
+- Model SHA256 integrity verification before tests.
+- Model quality validation.
+- Ruff code-quality checks.
+- Automated tests with a minimum 90% coverage requirement.
+- Bandit security scanning.
+- pip-audit dependency vulnerability scanning.
+- Gitleaks secret detection.
+
+### 5. Container Build
+- Build the production image using `Dockerfile.chainguard`.
+- Inject the Git commit SHA during the Docker build.
+- Scan the container image using Trivy.
+
+### 6. Production Deployment
+- Push the validated Docker image to Google Artifact Registry.
+- Deploy the application to Google Cloud Run.
+- Verify application health and prediction endpoints.
+
+### 7. Monitoring and Rollback
+- Monitor Cloud Run request count, latency and HTTP errors.
+- Use Cloud Monitoring alert policies.
+- Roll back to a previous healthy Cloud Run revision when necessary.
+
+**Current deployment status:** Local model training, validation, testing, security checks and container build configuration are prepared. Actual Google Cloud deployment, live monitoring and Cloud Run rollback remain pending until GCP billing is available.

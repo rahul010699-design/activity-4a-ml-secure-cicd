@@ -1,4 +1,5 @@
-﻿# Stage 1: Install application dependencies
+﻿
+# Stage 1: Install application dependencies
 # hadolint ignore=DL3007
 FROM cgr.dev/chainguard/python:latest-dev@sha256:4ce2a816a359b0fd231a23361edaa15284143d2209bfc3e85ea4fca8a4dfc8d5 AS builder
 
@@ -19,6 +20,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 FROM cgr.dev/chainguard/python:latest@sha256:132d5a4bcae283946e429b5f727acd8e13188c56d8cc0dc86a9c4e4c7be50797
 
 WORKDIR /app
+
+# Git commit traceability
+ARG GIT_COMMIT_SHA=unknown
+ENV GIT_COMMIT_SHA=${GIT_COMMIT_SHA}
 
 COPY --from=builder /home/nonroot/venv /home/nonroot/venv
 
