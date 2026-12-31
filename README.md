@@ -1,4 +1,4 @@
-﻿
+
 # Activity 4A - Secure ML Application with CI/CD
 
 ## 1. Project Overview
@@ -43,7 +43,7 @@ Note: This is a demonstration model trained using a small synthetic dataset. Its
 
 ## 5. Testing Results
 
-Latest verified results from GitHub Actions Run #12:
+Latest verified results from GitHub Actions Run #13:
 
 - 25 automated tests passed.
 - Total test coverage: 94.81%.
@@ -183,7 +183,7 @@ Configured checks include:
 ### Latest Successful Execution
 
 - GitHub Actions Run: #12
-- Commit: `ebc72d0`
+- Commit: `0d93ef3`
 - Branch: `activity-4a-enhancements`
 - Code Quality and Security: PASSED
 - Secret Detection: PASSED
@@ -193,7 +193,7 @@ All three jobs completed successfully.
 
 Run details:
 
-https://github.com/rahul010699-design/activity-4a-ml-secure-cicd/actions/runs/52742258723
+https://github.com/rahul010699-design/activity-4a-ml-secure-cicd/actions/runs/52931521942
 
 ## 14. Terraform and Google Cloud
 
@@ -239,9 +239,8 @@ Important evidence includes:
 - Git commit SHA health verification.
 - OWASP ZAP baseline scan reports.
 - Local rollback health evidence.
-- GitHub Actions screenshots.
 - Load test results.
-
+- Successful GitHub Actions Run #13 screenshot (`docs/evidence/github-actions-run-13.png`).
 ## 16. Project Status
 
 ### Completed and Verified
@@ -254,7 +253,7 @@ Important evidence includes:
 - Local rollback simulation.
 - Local load test.
 - Terraform configuration and validation.
-- GitHub Actions Run #12 passed all three jobs.
+- GitHub Actions Run #13 passed all three jobs.
 - Secret detection passed.
 - Dependency vulnerability audit passed.
 - Hadolint Dockerfile validation passed.
